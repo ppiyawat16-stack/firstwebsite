@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibe Coding - ปฏิวัติการเขียนโค้ดโดย ปิยวัฒน์ แก้วดำ</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class', // เปิดใช้งาน Class-based Dark Mode ของ Tailwind
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Sarabun', 'sans-serif'],
+                        display: ['Chakra Petch', 'sans-serif'],
+                    },
+                    colors: {
+                        vibe: {
+                            50: '#f5f3ff',
+                            100: '#ede9fe',
+                            500: '#8b5cf6',
+                            600: '#7c3aed',
+                            700: '#6d28d9',
+                            900: '#4c1d95',
+                            dark: '#0b071e',
+                            card: '#16113a',
+                            neon: '#00f0ff',
+                            lightBg: '#f8fafc',
+                            lightCard: '#ffffff',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            transition: background-color 0.5s ease, color 0.5s ease;
+        }
+        .neon-glow {
+            text-shadow: 0 0 10px rgba(0, 240, 255, 0.5), 0 0 20px rgba(0, 240, 255, 0.3);
+        }
+        .purple-glow {
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
+        }
+        .vibe-gradient {
+            background: linear-gradient(135deg, #8b5cf6 0%, #00f0ff 100%);
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0b071e;
+        }
+        .light ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4c1d95;
+            border-radius: 4px;
+        }
+        .light ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8b5cf6;
+        }
+        /* ProgressBar Animation */
+        @keyframes fill-bar {
+            from { width: 0; }
+            to { width: var(--fill-width); }
+        }
+        .fill-animate {
+            animation: fill-bar 1.5s ease-out forwards;
+        }
+    </style>
+    <script>
+        // ตรวจสอบธีมก่อนแสดงผลเพื่อป้องกันแสงกระพริบ (Flicker)
+        (function() {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'light') {
+                document.documentElement.classList.remove('dark');
+                document.documentElement.classList.add('light');
+            } else {
+                document.documentElement.classList.remove('light');
+                document.documentElement.classList.add('dark');
+            }
+        })();
+    </script>
+</head>
+<body class="bg-vibe-lightBg dark:bg-vibe-dark text-slate-800 dark:text-slate-200 font-sans antialiased selection:bg-vibe-500 selection:text-white">
+
+    <!-- NAVIGATION BAR -->
+    <nav class="sticky top-0 z-50 bg-white/80 dark:bg-vibe-dark/80 backdrop-blur-md border-b border-slate-200 dark:border-vibe-900 transition-colors duration-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <span class="font-display font-bold text-2xl text-transparent bg-clip-text bg-gradient-to-r from-vibe-neon to-vibe-500 tracking-wider">
+                        <i class="fa-solid fa-wand-magic-sparkles mr-2"></i>VIBE CODING
+                    </span>
+                </div>
+                <!-- Desktop Menu -->
+                <div class="hidden lg:flex items-center space-x-6">
+                    <div class="flex items-baseline space-x-2 lg:space-x-4">
+                        <a href="#home" class="px-3 py-2 rounded-md text-sm font-medium hover:text-vibe-600 dark:hover:text-vibe-neon transition">หน้าหลัก</a>
+                        <a href="#what-is-vibe" class="px-3 py-2 rounded-md text-sm font-medium hover:text-vibe-600 dark:hover:text-vibe-neon transition">Vibe คืออะไร?</a>
+                        <a href="#techniques" class="px-3 py-2 rounded-md text-sm font-medium hover:text-vibe-600 dark:hover:text-vibe-neon transition">เทคนิคเพิ่มพลัง</a>
+                        <a href="#skills" class="px-3 py-2 rounded-md text-sm font-medium hover:text-vibe-600 dark:hover:text-vibe-neon transition">ทักษะการเขียนโปรแกรม</a>
+                        <a href="#interactive-playground" class="px-3 py-2 rounded-md text-sm font-medium hover:text-vibe-600 dark:hover:text-vibe-neon transition">เครื่องมือจำลอง</a>
+                        <a href="#about-dev" class="px-3 py-2 rounded-md text-sm font-medium hover:text-vibe-600 dark:hover:text-vibe-neon transition">ผู้พัฒนา</a>
+                    </div>
+                    <!-- Theme Toggle Button Desktop -->
+                    <button onclick="toggleTheme()" class="ml-4 p-2.5 rounded-xl bg-slate-100 dark:bg-vibe-900/50 text-vibe-600 dark:text-vibe-neon hover:bg-slate-200 dark:hover:bg-vibe-900 transition border border-slate-300 dark:border-vibe-500/30" title="เปลี่ยนธีม กลางวัน/กลางคืน">
+                        <i id="theme-toggle-icon" class="fa-solid fa-moon text-lg"></i>
+                    </button>
+                </div>
+                <!-- Mobile controllers -->
+                <div class="lg:hidden flex items-center gap-4">
+                    <!-- Theme Toggle Mobile -->
+                    <button onclick="toggleTheme()" class="p-2 rounded-xl bg-slate-100 dark:bg-vibe-900/50 text-vibe-600 dark:text-vibe-neon border border-slate-300 dark:border-vibe-500/30">
+                        <i id="theme-toggle-icon-mobile" class="fa-solid fa-moon"></i>
+                    </button>
+                    <!-- Mobile menu button -->
+                    <button id="mobile-menu-button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-500 dark:text-gray-400 hover:text-vibe-600 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-vibe-900/50 focus:outline-none">
+                        <i class="fa-solid fa-bars text-xl" id="menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="hidden lg:hidden bg-white dark:bg-vibe-card border-b border-slate-200 dark:border-vibe-900" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#home" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-slate-100 dark:hover:bg-vibe-900 hover:text-vibe-600 dark:hover:text-vibe-neon">หน้าหลัก</a>
+                <a href="#what-is-vibe" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-slate-100 dark:hover:bg-vibe-900 hover:text-vibe-600 dark:hover:text-vibe-neon">Vibe Coding คืออะไร?</a>
+                <a href="#techniques" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-slate-100 dark:hover:bg-vibe-900 hover:text-vibe-600 dark:hover:text-vibe-neon">เทคนิคเพิ่มพลัง Vibe</a>
+                <a href="#skills" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-slate-100 dark:hover:bg-vibe-900 hover:text-vibe-600 dark:hover:text-vibe-neon">ทักษะการเขียนโปรแกรม</a>
+                <a href="#interactive-playground" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-slate-100 dark:hover:bg-vibe-900 hover:text-vibe-600 dark:hover:text-vibe-neon">เครื่องมือจำลอง Vibe</a>
+                <a href="#about-dev" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-slate-100 dark:hover:bg-vibe-900 hover:text-vibe-600 dark:hover:text-vibe-neon">ผู้พัฒนา</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header id="home" class="relative overflow-hidden pt-20 pb-32 flex items-center justify-center min-h-[85vh]">
+        <div class="absolute inset-0 z-0 bg-[radial-gradient(circle_at_top_right,rgba(139,92,246,0.15),transparent_45%)]"></div>
+        <div class="absolute inset-0 z-0 bg-[radial-gradient(circle_at_bottom_left,rgba(0,240,255,0.08),transparent_45%)]"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <span class="px-4 py-1.5 rounded-full text-xs font-semibold bg-slate-200/80 dark:bg-vibe-900/60 text-vibe-600 dark:text-vibe-neon border border-slate-300 dark:border-vibe-500/30 uppercase tracking-widest inline-block mb-6">
+                <i class="fa-solid fa-bolt mr-2"></i>The Future of Programming
+            </span>
+            <h1 class="font-display font-bold text-5xl md:text-7xl mb-8 tracking-tight leading-tight">
+                ปล่อยใจให้ไหลไปกับ <br class="sm:block hidden">
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-vibe-neon via-vibe-500 to-pink-500 neon-glow">
+                    VIBE CODING
+                </span>
+            </h1>
+            <p class="max-w-2xl mx-auto text-lg md:text-xl text-slate-600 dark:text-gray-300 mb-12 leading-relaxed">
+                ยกระดับการพัฒนาซอฟต์แวร์ด้วยความร่วมมือระหว่างมนุษย์และ AI 
+                โดยคุณคือ "Director" ผู้กำหนดทิศทางและ Vibe ของโปรเจกต์
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#skills" class="px-8 py-4 rounded-xl font-semibold bg-gradient-to-r from-vibe-600 to-vibe-500 hover:from-vibe-500 hover:to-vibe-600 shadow-lg hover:shadow-vibe-500/30 transform hover:-translate-y-1 transition duration-200 text-center text-white">
+                    ดูทักษะที่จำเป็น
+                </a>
+                <a href="#interactive-playground" class="px-8 py-4 rounded-xl font-semibold bg-white dark:bg-vibe-card border border-slate-300 dark:border-vibe-500/30 hover:bg-slate-50 dark:hover:bg-vibe-900/50 hover:border-vibe-neon transform hover:-translate-y-1 transition duration-200 text-center text-vibe-600 dark:text-vibe-neon flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-play"></i> ลองเล่นเครื่องมือจำลอง
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- SECTION: WHAT IS VIBE CODING -->
+    <section id="what-is-vibe" class="py-24 bg-white dark:bg-vibe-dark relative border-t border-slate-200 dark:border-vibe-900/50 transition-colors duration-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-display text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-4">Vibe Coding คืออะไร?</h2>
+                <p class="text-slate-500 dark:text-gray-400 max-w-2xl mx-auto">ยินดีต้อนรับสู่ยุคที่โค้ดถูกขับเคลื่อนด้วยจินตนาการและบรรยากาศการทำงานที่สมบูรณ์แบบ</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-slate-50 dark:bg-vibe-card/50 p-8 rounded-2xl border border-slate-200 dark:border-vibe-900 hover:border-vibe-500 transition duration-300 group">
+                    <div class="w-14 h-14 rounded-lg bg-vibe-100 dark:bg-vibe-900/50 flex items-center justify-center text-vibe-600 dark:text-vibe-neon mb-6 text-2xl group-hover:scale-110 transition">
+                        <i class="fa-solid fa-brain"></i>
+                    </div>
+                    <h3 class="font-display font-semibold text-xl text-slate-900 dark:text-white mb-3">AI เป็นผู้เขียนหลัก</h3>
+                    <p class="text-slate-600 dark:text-gray-400 leading-relaxed">
+                        การเขียนโค้ดรูปแบบใหม่ที่มนุษย์ทำหน้าที่ป้อนไอเดียและตรวจสอบ ขณะที่ผู้ช่วย AI ระดับสูงจะจัดการการพิมพ์โค้ดจริงทั้งหมด
+                    </p>
+                </div>
+                <!-- Card 2 -->
+                <div class="bg-slate-50 dark:bg-vibe-card/50 p-8 rounded-2xl border border-slate-200 dark:border-vibe-900 hover:border-vibe-500 transition duration-300 group">
+                    <div class="w-14 h-14 rounded-lg bg-vibe-100 dark:bg-vibe-900/50 flex items-center justify-center text-vibe-500 mb-6 text-2xl group-hover:scale-110 transition">
+                        <i class="fa-solid fa-music"></i>
+                    </div>
+                    <h3 class="font-display font-semibold text-xl text-slate-900 dark:text-white mb-3">สภาวะ Flow State</h3>
+                    <p class="text-slate-600 dark:text-gray-400 leading-relaxed">
+                        "Vibe" คือบรรยากาศที่ดี เพลงที่เข้ากัน และสภาพจิตใจที่ผ่อนคลาย ซึ่งจะกระตุ้นไอเดียสร้างสรรค์ทางวิศวกรรมที่ดีกว่าการฝืนพิมพ์โค้ด
+                    </p>
+                </div>
+                <!-- Card 3 -->
+                <div class="bg-slate-50 dark:bg-vibe-card/50 p-8 rounded-2xl border border-slate-200 dark:border-vibe-900 hover:border-vibe-500 transition duration-300 group">
+                    <div class="w-14 h-14 rounded-lg bg-pink-100 dark:bg-vibe-900/50 flex items-center justify-center text-pink-500 mb-6 text-2xl group-hover:scale-110 transition">
+                        <i class="fa-solid fa-arrows-spin"></i>
+                    </div>
+                    <h3 class="font-display font-semibold text-xl text-slate-900 dark:text-white mb-3">เน้นวนลูปอย่างรวดเร็ว</h3>
+                    <p class="text-slate-600 dark:text-gray-400 leading-relaxed">
+                        เราจะไม่เสียเวลากับ Syntax Error อีกต่อไป แต่เราจะใช้เวลาไปกับการปรับแต่งฟีเจอร์ ปรับแต่ง UI และพัฒนาต่อยอดแบบทวีคูณ
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION: PROGRAMMING SKILLS -->
+    <section id="skills" class="py-24 bg-slate-100 dark:bg-vibe-dark relative overflow-hidden transition-colors duration-500">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-vibe-neon/5 blur-[120px]"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16">
+                <span class="text-vibe-600 dark:text-vibe-neon font-display font-bold text-sm tracking-wider uppercase mb-2 block">
+                    Core Capabilities
+                </span>
+                <h2 class="font-display text-3xl md:text-4xl font-bold text-vibe-600 dark:text-vibe-neon mb-4">ทักษะการเขียนโปรแกรมในยุค Vibe Coding</h2>
+                <p class="text-slate-600 dark:text-gray-400 max-w-3xl mx-auto">ในยุคที่ AI ช่วยเขียนโค้ด ทักษะที่นักพัฒนาต้องการไม่ใช่แค่การจำ Syntax แต่คือการควบคุมโครงสร้างและตรรกะระดับสูง</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Skill Category 1 -->
+                <div class="bg-white dark:bg-vibe-card/40 p-8 rounded-3xl border border-slate-200 dark:border-vibe-900 hover:border-vibe-500/30 transition shadow-sm dark:shadow-none">
+                    <div class="flex items-center gap-4 mb-8">
+                        <div class="w-12 h-12 bg-vibe-500/10 dark:bg-vibe-neon/20 rounded-xl flex items-center justify-center text-vibe-600 dark:text-vibe-neon">
+                            <i class="fa-solid fa-terminal text-2xl"></i>
+                        </div>
+                        <h3 class="font-display text-2xl font-bold text-slate-900 dark:text-white">1. วิศวกรรมคำสั่ง (Prompt Engineering)</h3>
+                    </div>
+                    <div class="space-y-6 text-slate-700 dark:text-gray-300">
+                        <p>ความสามารถในการสื่อสารกับ AI เพื่อให้ได้ผลลัพธ์ที่แม่นยำที่สุด</p>
+                        <ul class="list-disc list-inside space-y-2 text-slate-500 dark:text-gray-400 ml-4">
+                            <li>การเขียนบริบท (Context) ให้ AI เข้าใจสถาปัตยกรรมระบบ</li>
+                            <li>การกำหนด Role และข้อจำกัด (Constraints) ให้กับผู้ช่วย AI</li>
+                            <li>การแก้ไขจุดผิดพลาดผ่านการ Prompt ซ้ำแบบเจาะจง</li>
+                        </ul>
+                        <!-- Bar -->
+                        <div class="mt-4">
+                            <div class="flex justify-between text-xs mb-1 font-bold text-vibe-600 dark:text-vibe-neon uppercase tracking-widest">
+                                <span>Mastery Level</span>
+                                <span>95%</span>
+                            </div>
+                            <div class="w-full bg-slate-200 dark:bg-vibe-dark h-2 rounded-full overflow-hidden">
+                                <div class="bg-vibe-600 dark:bg-vibe-neon h-full fill-animate" style="--fill-width: 95%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skill Category 2 -->
+                <div class="bg-white dark:bg-vibe-card/40 p-8 rounded-3xl border border-slate-200 dark:border-vibe-900 hover:border-vibe-500/30 transition shadow-sm dark:shadow-none">
+                    <div class="flex items-center gap-4 mb-8">
+                        <div class="w-12 h-12 bg-pink-500/10 dark:bg-pink-500/20 rounded-xl flex items-center justify-center text-pink-500">
+                            <i class="fa-solid fa-layer-group text-2xl"></i>
+                        </div>
+                        <h3 class="font-display text-2xl font-bold text-slate-900 dark:text-white">2. ตรรกะและสถาปัตยกรรม (System Logic)</h3>
+                    </div>
+                    <div class="space-y-6 text-slate-700 dark:text-gray-300">
+                        <p>ความเข้าใจในโครงสร้างข้อมูลและการไหลของโปรแกรมในภาพรวม</p>
+                        <ul class="list-disc list-inside space-y-2 text-slate-500 dark:text-gray-400 ml-4">
+                            <li>การออกแบบฐานข้อมูล (Database Schema) ที่มีประสิทธิภาพ</li>
+                            <li>ความเข้าใจเรื่อง API Integration และ Middleware</li>
+                            <li>การตรวจสอบ Debugging โค้ดที่ AI สร้างขึ้นมาให้ (Code Verification)</li>
+                        </ul>
+                        <!-- Bar -->
+                        <div class="mt-4">
+                            <div class="flex justify-between text-xs mb-1 font-bold text-pink-500 uppercase tracking-widest">
+                                <span>Core Strength</span>
+                                <span>85%</span>
+                            </div>
+                            <div class="w-full bg-slate-200 dark:bg-vibe-dark h-2 rounded-full overflow-hidden">
+                                <div class="bg-pink-500 h-full fill-animate" style="--fill-width: 85%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skill Category 3 -->
+                <div class="bg-white dark:bg-vibe-card/40 p-8 rounded-3xl border border-slate-200 dark:border-vibe-900 hover:border-vibe-500/30 transition shadow-sm dark:shadow-none">
+                    <div class="flex items-center gap-4 mb-8">
+                        <div class="w-12 h-12 bg-vibe-500/10 dark:bg-vibe-500/20 rounded-xl flex items-center justify-center text-vibe-600 dark:text-vibe-500">
+                            <i class="fa-solid fa-palette text-2xl"></i>
+                        </div>
+                        <h3 class="font-display text-2xl font-bold text-slate-900 dark:text-white">3. การออกแบบ UI/UX ขั้นสูง</h3>
+                    </div>
+                    <div class="space-y-6 text-slate-700 dark:text-gray-300">
+                        <p>การใช้เครื่องมือ CSS Frameworks สมัยใหม่เพื่อสร้างความสวยงาม</p>
+                        <ul class="list-disc list-inside space-y-2 text-slate-500 dark:text-gray-400 ml-4">
+                            <li>ความชำนาญใน Tailwind CSS และ Responsive Design</li>
+                            <li>การสร้าง Micro-interactions และ Animations ที่ลื่นไหล</li>
+                            <li>การคุมธีมสี (Design Tokens) ให้สอดคล้องกับ Vibe ของแบรนด์</li>
+                        </ul>
+                        <!-- Bar -->
+                        <div class="mt-4">
+                            <div class="flex justify-between text-xs mb-1 font-bold text-vibe-600 dark:text-vibe-500 uppercase tracking-widest">
+                                <span>Creative Impact</span>
+                                <span>90%</span>
+                            </div>
+                            <div class="w-full bg-slate-200 dark:bg-vibe-dark h-2 rounded-full overflow-hidden">
+                                <div class="bg-vibe-600 dark:bg-vibe-500 h-full fill-animate" style="--fill-width: 90%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skill Category 4 -->
+                <div class="bg-white dark:bg-vibe-card/40 p-8 rounded-3xl border border-slate-200 dark:border-vibe-900 hover:border-vibe-500/30 transition shadow-sm dark:shadow-none">
+                    <div class="flex items-center gap-4 mb-8">
+                        <div class="w-12 h-12 bg-yellow-500/10 dark:bg-yellow-500/20 rounded-xl flex items-center justify-center text-yellow-600 dark:text-yellow-500">
+                            <i class="fa-solid fa-code-merge text-2xl"></i>
+                        </div>
+                        <h3 class="font-display text-2xl font-bold text-slate-900 dark:text-white">4. เครื่องมือและ Full-stack Stacks</h3>
+                    </div>
+                    <div class="space-y-6 text-slate-700 dark:text-gray-300">
+                        <p>การเลือกใช้ Stack ที่เหมาะสมสำหรับการพัฒนาแบบรวดเร็ว</p>
+                        <ul class="list-disc list-inside space-y-2 text-slate-500 dark:text-gray-400 ml-4">
+                            <li>Modern Frameworks: Next.js, React, หรือ Vue.js</li>
+                            <li>Backend Tools: Supabase, Firebase, หรือ Node.js</li>
+                            <li>การใช้ Git และ CI/CD เพื่อคุม Vibe ของการ Deploy</li>
+                        </ul>
+                        <!-- Bar -->
+                        <div class="mt-4">
+                            <div class="flex justify-between text-xs mb-1 font-bold text-yellow-600 dark:text-yellow-500 uppercase tracking-widest">
+                                <span>Deployment Vibe</span>
+                                <span>80%</span>
+                            </div>
+                            <div class="w-full bg-slate-200 dark:bg-vibe-dark h-2 rounded-full overflow-hidden">
+                                <div class="bg-yellow-500 h-full fill-animate" style="--fill-width: 80%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION: TECHNIQUES -->
+    <section id="techniques" class="py-24 bg-gradient-to-b from-white to-slate-50 dark:from-vibe-dark dark:to-vibe-card/30 transition-colors duration-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <span class="text-vibe-600 dark:text-vibe-neon font-display font-bold text-sm tracking-wider uppercase mb-2 block">
+                        <i class="fa-solid fa-compass mr-1"></i> VIBE TECHNIQUES
+                    </span>
+                    <h2 class="font-display font-bold text-3xl md:text-4xl text-slate-900 dark:text-white mb-6">
+                        เทคนิคการรักษาบรรยากาศเพื่อให้ไอเดียไหลลื่น
+                    </h2>
+                    <p class="text-slate-600 dark:text-gray-400 mb-8 leading-relaxed">
+                        การเป็น Vibe Coder ไม่ใช่แค่เรื่องหน้าจอ แต่คือเรื่องของสภาพแวดล้อมที่ส่งผลต่อความคิดสร้างสรรค์ของคุณ
+                    </p>
+
+                    <div class="space-y-6">
+                        <div class="flex gap-4">
+                            <div class="flex-shrink-0 w-8 h-8 rounded-full bg-vibe-500/10 dark:bg-vibe-neon/20 text-vibe-600 dark:text-vibe-neon flex items-center justify-center font-bold">1</div>
+                            <div>
+                                <h4 class="text-slate-900 dark:text-white font-semibold mb-1">Lo-Fi & Ambient Sound</h4>
+                                <p class="text-slate-600 dark:text-gray-400 text-sm">การเปิดเสียงเพลงที่ไม่มีเนื้อร้องจะช่วยสร้างจังหวะในหัวสมอง ช่วยให้คุยกับ AI ได้ลื่นไหลขึ้น</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="flex-shrink-0 w-8 h-8 rounded-full bg-vibe-500/10 dark:bg-vibe-500/20 text-vibe-600 dark:text-vibe-500 flex items-center justify-center font-bold">2</div>
+                            <div>
+                                <h4 class="text-slate-900 dark:text-white font-semibold mb-1">การสื่อสารแบบ Narrative</h4>
+                                <p class="text-slate-600 dark:text-gray-400 text-sm">เล่าเรื่องราวที่ต้องการให้ AI ฟังเหมือนเพื่อนคู่คิด เพื่อให้โปรแกรมออกมามี "วิญญาณ"</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ambience Switcher -->
+                <div class="bg-white dark:bg-vibe-card p-8 rounded-3xl border border-slate-200 dark:border-vibe-500/20 shadow-xl dark:purple-glow relative overflow-hidden transition-colors duration-500">
+                    <div class="absolute -top-12 -right-12 w-40 h-40 bg-vibe-neon/10 rounded-full blur-3xl"></div>
+                    <h3 class="font-display font-semibold text-2xl text-slate-900 dark:text-white mb-6 flex items-center gap-2">
+                        <i class="fa-solid fa-sliders text-vibe-600 dark:text-vibe-neon"></i> ลองปรับ Ambience ห้องของคุณ
+                    </h3>
+                    
+                    <div class="mb-8">
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                            <button onclick="changeAmbientColor('neon')" class="py-2.5 rounded-lg bg-slate-50 dark:bg-vibe-dark border border-vibe-500 dark:border-vibe-neon text-vibe-600 dark:text-vibe-neon font-bold text-[10px] hover:bg-vibe-50 dark:hover:bg-vibe-900/30 transition">Cyber Neon</button>
+                            <button onclick="changeAmbientColor('sunset')" class="py-2.5 rounded-lg bg-slate-50 dark:bg-vibe-dark border border-orange-500 text-orange-600 dark:text-orange-500 font-bold text-[10px] hover:bg-vibe-50 dark:hover:bg-vibe-900/30 transition">Sunset Glow</button>
+                            <button onclick="changeAmbientColor('forest')" class="py-2.5 rounded-lg bg-slate-50 dark:bg-vibe-dark border border-emerald-500 text-emerald-600 dark:text-emerald-500 font-bold text-[10px] hover:bg-vibe-50 dark:hover:bg-vibe-900/30 transition">Forest Zen</button>
+                            <button onclick="changeAmbientColor('cosmic')" class="py-2.5 rounded-lg bg-slate-50 dark:bg-vibe-dark border border-purple-500 text-purple-600 dark:text-purple-500 font-bold text-[10px] hover:bg-vibe-50 dark:hover:bg-vibe-900/30 transition">Cosmic Violet</button>
+                        </div>
+                    </div>
+
+                    <div id="ambient-preview-box" class="h-32 rounded-xl bg-slate-50 dark:bg-vibe-dark border-2 border-vibe-500 dark:border-vibe-neon transition-all duration-500 flex flex-col justify-center items-center relative overflow-hidden">
+                        <div id="ambient-overlay" class="absolute inset-0 bg-vibe-neon/5 transition-colors duration-500"></div>
+                        <p class="text-slate-500 dark:text-gray-400 text-[10px] uppercase tracking-widest relative z-10 mb-1">Current Environment</p>
+                        <p id="ambient-text" class="text-xl font-bold font-display text-vibe-600 dark:text-vibe-neon relative z-10 transition-colors duration-500">CYBERPUNK HIGH ENERGY</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION: INTERACTIVE PLAYGROUND -->
+    <section id="interactive-playground" class="py-24 bg-white dark:bg-vibe-dark relative border-t border-slate-200 dark:border-vibe-900/50 transition-colors duration-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16">
+                <span class="text-pink-500 font-display font-bold text-sm tracking-wider uppercase mb-2 block">Interactive Simulation</span>
+                <h2 class="font-display text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-4">จำลองการสร้างโค้ดด้วย Vibe</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Control Panel -->
+                <div class="lg:col-span-5 bg-slate-50 dark:bg-vibe-card p-8 rounded-3xl border border-slate-200 dark:border-vibe-900 transition-colors duration-500">
+                    <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white mb-8 flex items-center gap-2">
+                        <i class="fa-solid fa-sliders text-vibe-600 dark:text-vibe-neon"></i> แผงควบคุม Vibe Metrics
+                    </h3>
+
+                    <div class="space-y-8">
+                        <div>
+                            <div class="flex justify-between text-sm mb-2">
+                                <span class="text-slate-600 dark:text-gray-400">สมาธิ (Focus Level)</span>
+                                <span class="text-vibe-600 dark:text-vibe-neon font-bold" id="val-focus">80%</span>
+                            </div>
+                            <input type="range" id="slider-focus" min="0" max="100" value="80" oninput="updateMetrics()" class="w-full accent-vibe-500 dark:accent-vibe-neon bg-slate-200 dark:bg-vibe-dark h-2 rounded-lg appearance-none cursor-pointer">
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-2">
+                                <span class="text-slate-600 dark:text-gray-400">ความสร้างสรรค์ (Creativity)</span>
+                                <span class="text-vibe-500 font-bold" id="val-sync">75%</span>
+                            </div>
+                            <input type="range" id="slider-sync" min="0" max="100" value="75" oninput="updateMetrics()" class="w-full accent-vibe-500 bg-slate-200 dark:bg-vibe-dark h-2 rounded-lg appearance-none cursor-pointer">
+                        </div>
+                        <button onclick="simulateCodeGeneration()" class="w-full py-4 mt-4 rounded-xl font-bold bg-vibe-600 dark:bg-vibe-neon text-white dark:text-vibe-dark hover:bg-vibe-500 dark:hover:bg-white transition duration-300 shadow-lg shadow-vibe-500/20">
+                            สังเคราะห์โค้ดเดี๋ยวนี้!
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Output Terminal -->
+                <div class="lg:col-span-7 bg-[#05030f] rounded-3xl border border-slate-900 overflow-hidden shadow-2xl h-[420px] flex flex-col">
+                    <div class="bg-slate-950 px-6 py-3 border-b border-slate-900 flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <span class="w-3 h-3 rounded-full bg-red-500"></span>
+                            <span class="w-3 h-3 rounded-full bg-yellow-500"></span>
+                            <span class="w-3 h-3 rounded-full bg-green-500"></span>
+                            <span class="text-gray-500 text-[10px] font-mono ml-4">vibe-engine@system-terminal:~</span>
+                        </div>
+                        <span class="text-[9px] bg-vibe-neon/10 text-vibe-neon px-2 py-0.5 rounded font-mono border border-vibe-neon/20">READY</span>
+                    </div>
+                    <div class="p-6 font-mono text-sm overflow-y-auto flex-grow bg-[#05030f]" id="terminal-screen">
+                        <p class="text-vibe-neon">&gt; ระบบพร้อมสังเคราะห์ข้อมูล...</p>
+                        <p class="text-gray-500">// ปรับแผงควบคุมแล้วกดปุ่มสังเคราะห์</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DEVELOPER SECTION -->
+    <section id="about-dev" class="py-24 bg-gradient-to-b from-slate-50 to-white dark:from-vibe-card/20 dark:to-vibe-dark border-t border-slate-200 dark:border-vibe-900 relative transition-colors duration-500">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center md:text-left">
+            <div class="bg-white dark:bg-vibe-card/80 p-8 md:p-12 rounded-3xl border border-slate-200 dark:border-vibe-500/20 shadow-lg dark:shadow-2xl dark:purple-glow flex flex-col md:flex-row items-center gap-12 transition-all duration-500">
+                <div class="w-32 h-32 md:w-48 md:h-48 rounded-3xl overflow-hidden border border-vibe-200 dark:border-vibe-neon/30 shadow-lg flex items-center justify-center bg-vibe-100 dark:bg-vibe-dark">
+                    <img src="https://drive.google.com/uc?id=1ZjWGmGaSAstN1g0Z3B1d82qXdaEIXz1P" alt="ปิยวัฒน์ แก้วดำ" class="w-full h-full object-cover object-top transition duration-500 hover:scale-105" onerror="this.src='https://placehold.co/300x300/16113a/00f0ff?text=Piyawat'">
+                </div>
+                <div>
+                    <span class="text-vibe-600 dark:text-vibe-neon text-xs font-bold uppercase tracking-widest mb-2 block">Developer Profile</span>
+                    <h2 class="text-4xl font-display font-bold text-slate-900 dark:text-white mb-2">ปิยวัฒน์ แก้วดำ</h2>
+                    <p class="text-vibe-600 dark:text-vibe-neon/80 font-medium mb-6">Expert Vibe Coder & Modern Programmer</p>
+                    <p class="text-slate-600 dark:text-gray-300 leading-relaxed mb-8">
+                        "ทักษะการเขียนโปรแกรมไม่ใช่แค่เรื่องของภาษาคอมพิวเตอร์ แต่มันคือการแปลภาษาแห่งความต้องการให้กลายเป็นความจริง ปิยวัฒน์ แก้วดำ มุ่งมั่นสร้างสรรค์โซลูชันที่ผสานความสวยงามและประสิทธิภาพเข้าด้วยกัน"
+                    </p>
+                    <div class="flex gap-4 justify-center md:justify-start">
+                        <a href="#" class="w-10 h-10 rounded-lg bg-slate-100 dark:bg-vibe-dark flex items-center justify-center text-slate-600 dark:text-vibe-neon border border-slate-200 dark:border-vibe-900 hover:border-vibe-neon transition"><i class="fa-brands fa-github"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-lg bg-slate-100 dark:bg-vibe-dark flex items-center justify-center text-slate-600 dark:text-vibe-neon border border-slate-200 dark:border-vibe-900 hover:border-vibe-neon transition"><i class="fa-brands fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-100 dark:bg-vibe-dark py-12 border-t border-slate-200 dark:border-vibe-900 text-center transition-colors duration-500">
+        <p class="text-slate-500 dark:text-gray-500 text-sm mb-2">&copy; 2026 Vibe Coding Academy. All Rights Reserved.</p>
+        <p class="text-slate-600 dark:text-gray-600 text-xs">Developed with Passion by <span class="text-vibe-600 dark:text-vibe-neon font-semibold">ปิยวัฒน์ แก้วดำ</span></p>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script>
+        // Menu Toggle
+        const btn = document.getElementById('mobile-menu-button');
+        const menu = document.getElementById('mobile-menu');
+        const icon = document.getElementById('menu-icon');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+            icon.className = menu.classList.contains('hidden') ? 'fa-solid fa-bars text-xl' : 'fa-solid fa-xmark text-xl';
+        });
+
+        // Close mobile menu on nav link click
+        const navLinks = menu.querySelectorAll('a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+                icon.className = 'fa-solid fa-bars text-xl';
+            });
+        });
+
+        // Theme Toggle Functionality
+        function toggleTheme() {
+            const html = document.documentElement;
+            let currentTheme = 'dark';
+            
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                html.classList.add('light');
+                currentTheme = 'light';
+            } else {
+                html.classList.remove('light');
+                html.classList.add('dark');
+                currentTheme = 'dark';
+            }
+            
+            localStorage.setItem('theme', currentTheme);
+            updateThemeUI(currentTheme);
+        }
+
+        function updateThemeUI(theme) {
+            const desktopIcon = document.getElementById('theme-toggle-icon');
+            const mobileIcon = document.getElementById('theme-toggle-icon-mobile');
+            
+            if (theme === 'light') {
+                if (desktopIcon) desktopIcon.className = 'fa-solid fa-sun text-lg text-orange-500';
+                if (mobileIcon) mobileIcon.className = 'fa-solid fa-sun text-orange-500';
+            } else {
+                if (desktopIcon) desktopIcon.className = 'fa-solid fa-moon text-lg text-vibe-neon';
+                if (mobileIcon) mobileIcon.className = 'fa-solid fa-moon text-vibe-neon';
+            }
+        }
+
+        // Initialize theme UI icon state on load
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('theme') || 'dark';
+            updateThemeUI(savedTheme);
+        });
+
+        // Ambient Color Switcher
+        function changeAmbientColor(theme) {
+            const preview = document.getElementById('ambient-preview-box');
+            const text = document.getElementById('ambient-text');
+            const overlay = document.getElementById('ambient-overlay');
+            
+            preview.className = 'h-32 rounded-xl bg-slate-50 dark:bg-vibe-dark transition-all duration-500 flex flex-col justify-center items-center relative overflow-hidden border-2';
+            overlay.className = 'absolute inset-0 transition-colors duration-500';
+
+            if(theme==='neon'){
+                preview.classList.add('border-vibe-500', 'dark:border-vibe-neon'); 
+                overlay.classList.add('bg-vibe-neon/5');
+                text.textContent = 'CYBERPUNK HIGH ENERGY'; 
+                text.className = 'text-xl font-bold font-display text-vibe-600 dark:text-vibe-neon relative z-10';
+            } else if(theme==='sunset'){
+                preview.classList.add('border-orange-500'); 
+                overlay.classList.add('bg-orange-500/5');
+                text.textContent = 'LO-FI SUNSET GLOW'; 
+                text.className = 'text-xl font-bold font-display text-orange-600 dark:text-orange-500 relative z-10';
+            } else if(theme==='forest'){
+                preview.classList.add('border-emerald-500'); 
+                overlay.classList.add('bg-emerald-500/5');
+                text.textContent = 'ZEN FOREST BREATH'; 
+                text.className = 'text-xl font-bold font-display text-emerald-600 dark:text-emerald-500 relative z-10';
+            } else if(theme==='cosmic'){
+                preview.classList.add('border-purple-500'); 
+                overlay.classList.add('bg-purple-500/5');
+                text.textContent = 'DEEP SPACE FOCUS'; 
+                text.className = 'text-xl font-bold font-display text-purple-600 dark:text-purple-500 relative z-10';
+            }
+        }
+
+        // Metrics
+        function updateMetrics() {
+            document.getElementById('val-focus').textContent = document.getElementById('slider-focus').value + '%';
+            document.getElementById('val-sync').textContent = document.getElementById('slider-sync').value + '%';
+        }
+
+        // Simulation
+        function simulateCodeGeneration() {
+            const screen = document.getElementById('terminal-screen');
+            const focus = document.getElementById('slider-focus').value;
+            const sync = document.getElementById('slider-sync').value;
+            
+            screen.innerHTML = `<p class="text-yellow-400 animate-pulse">&gt; กำลังวิเคราะห์ Vibe Level [${focus}%]...</p>`;
+            
+            setTimeout(() => {
+                let code = focus > 70 ? 
+                    `const dev = "Piyawat";\nfunction vCoding() {\n  return AI.generate({ style: "vibe" });\n}` : 
+                    `// Error: Vibe low\nrechargeEnergy();`;
+                
+                screen.innerHTML = `
+                    <p class="text-vibe-neon">&gt; สังเคราะห์โค้ดสำเร็จ!</p>
+                    <pre class="text-green-400 mt-4 bg-black/40 p-4 rounded-xl border border-slate-900">${code}</pre>
+                `;
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
